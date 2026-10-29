@@ -4,6 +4,8 @@
   --surface-2: #16221F;
   --voice: #E8B85C;
   --voice-dim: #C9974A;
+  --aqua: #6FD3C7;
+  --virus: #C4574A;
   --noise: #445059;
   --text-hi: #EDEAE2;
   --text-mute: #8B948F;
@@ -761,3 +763,149 @@ section { padding: 120px 32px; }
   .mobile-colab { padding: 22px 18px; }
   .feedback-card { padding: 26px 16px; }
 }
+
+/* ===== JOURNEY ===== */
+/* Default (no JS / no GSAP / reduced motion): chapters stack as normal content. */
+.journey { position: relative; background: var(--bg); padding: 0; }
+.journey-stage { position: relative; }
+.journey-canvas,
+.journey-progress,
+.journey-counter,
+.journey-ruler { display: none; }
+.chapter { max-width: 680px; margin: 0 auto; padding: 96px 32px; }
+.chapter h2,
+.chapter .wordmark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text-hi);
+}
+.chapter h2 { font-size: clamp(30px, 4.6vw, 54px); margin-bottom: 20px; }
+.chapter p { font-size: 17px; line-height: 1.65; color: var(--text-mute); max-width: 50ch; }
+.chapter-hero { padding-top: 160px; }
+.wordmark {
+  font-size: clamp(54px, 13vw, 156px);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin-bottom: 24px;
+}
+.chapter-hero .tagline { font-size: 19px; color: var(--text-mute); margin-bottom: 32px; }
+.chapter-hero .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+/* Pinned journey: enabled only by js/journey.js */
+html.jr .journey { height: 800vh; }
+html.jr .journey .journey-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+}
+html.jr .journey .journey-canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+html.jr .journey .journey-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--bg) 6%, rgba(10,18,16,0.15) 50%, rgba(10,18,16,0.55) 100%);
+}
+html.jr .journey .chapter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14vh;
+  z-index: 2;
+  padding: 0 32px;
+  opacity: 0;
+}
+html.jr .journey .chapter-hero { top: 18vh; bottom: auto; padding-top: 0; }
+html.jr .journey .journey-progress {
+  display: block;
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 30%;
+  background: var(--line);
+  z-index: 3;
+}
+html.jr .journey .journey-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--voice);
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+
+@media (max-width: 700px) {
+  .chapter { padding: 72px 20px; }
+  html.jr .journey .chapter { padding: 0 20px; bottom: 14vh; }
+  html.jr .journey .chapter-hero { top: 14vh; }
+  html.jr .journey .journey-progress { display: none; }
+}
+
+/* Chunk counter and timeline ruler (pinned journey only) */
+html.jr .journey .journey-counter {
+  display: block;
+  position: absolute;
+  right: 32px;
+  bottom: calc(3vh + 34px);
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--voice);
+  text-align: right;
+}
+html.jr .journey .journey-ruler {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 3vh;
+  z-index: 3;
+  font-family: var(--font-display);
+  font-size: 11px;
+  color: var(--text-mute);
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+@media (max-width: 700px) {
+  html.jr .journey .journey-counter { right: 20px; font-size: 11px; }
+  html.jr .journey .journey-ruler { left: 20px; right: 20px; font-size: 9px; }
+}
+
+/* Hero wordmark letters are animated by js/journey.js */
+.wordmark span { display: inline-block; }
+
+/* Hero stays one line on desktop: the wordmark needs the full width */
+html.jr .journey .chapter-hero { max-width: 1100px; }
+.wordmark { white-space: nowrap; }
+
+/* Hero word is drawn in 3D once particles exist; the HTML h1 stays for SEO and screen readers. */
+html.jr .journey .wordmark { opacity: 0; }
+html.jr .journey .chapter-hero { text-align: center; }
+html.jr .journey .chapter-hero .tagline { margin-left: auto; margin-right: auto; }
+html.jr .journey .chapter-hero .hero-actions { justify-content: center; }
+
+/* Before GSAP runs: show only the hero, keep the other chapters hidden (GSAP reveals them). */
+html.jr .journey .chapter { visibility: hidden; }
+html.jr .journey .chapter-hero { visibility: visible; opacity: 1; }
+html.jr .journey .chapter-hero { text-align: center; }
+html.jr .journey .chapter-hero .tagline { margin-left: auto; margin-right: auto; }
+html.jr .journey .chapter-hero .hero-actions,
+html.jr .journey .chapter .hero-actions { justify-content: center; }
+html.jr .journey .chapter .hero-actions { margin-top: 24px; justify-content: flex-start; }
+html.jr .journey .chapter-hero .hero-actions { margin-top: 0; justify-content: center; }

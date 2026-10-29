@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>(function(){var d=document.documentElement;if(!window.matchMedia||!window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("jr");setTimeout(function(){if(!window.__journeyReady)d.classList.remove("jr");},8000);}})();</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="keywords" content="PureVox, remove background music, video audio separation, open source software, local processing, AI video tool, audio editing software, remove music from video, free video editor, local AI processing">
@@ -45,7 +46,7 @@
   <div class="nav-inner">
     <span class="logo-mark">PV</span>
     <nav class="nav-links">
-      <a href="#how" class="nl-sm-hide">How it works</a>
+      <a href="#journey" class="nl-sm-hide">How it works</a>
       <a href="#features" class="nl-sm-hide">Features</a>
       <a href="guides/remove-background-music.html" class="nl-xs-hide">Guide</a>
       <a href="docs.html">Docs</a>
@@ -54,50 +55,61 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-stage">
-    <div class="bars" id="bars"></div>
-    <div class="blade" id="blade"></div>
-  </div>
+<section class="journey" id="journey" aria-label="How PureVox works">
+  <div class="journey-stage">
+    <canvas class="journey-canvas" id="journey-canvas" aria-hidden="true"></canvas>
+    <div class="journey-progress" aria-hidden="true"><i></i></div>
+    <div class="journey-counter" id="journey-counter" aria-hidden="true">chunks 12  &middot;  30 s each</div>
 
-  <div class="hero-content">
-    <h1 class="wordmark" id="wordmark" aria-label="PUREVOX">
-      <span>P</span><span>U</span><span>R</span><span>E</span><span>V</span><span>O</span><span>X</span>
-    </h1>
-    <p class="tagline" id="tagline">Cuts the background music out of any video. Keeps every word.</p>
-    <div class="hero-actions" id="hero-actions">
-      <a href="#download" class="btn btn-primary">Download free</a>
-      <a href="https://github.com/meko568/purevox" class="btn btn-ghost" target="_blank" rel="noopener">View source</a>
+    <div class="chapter chapter-hero">
+      <h1 class="wordmark" aria-label="PUREVOX"><span>P</span><span>U</span><span>R</span><span>E</span><span>V</span><span>O</span><span>X</span></h1>
+      <p class="tagline">Cuts the background music out of any video. Keeps every word.</p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download free</a>
+        <a href="https://github.com/meko568/purevox" class="btn btn-ghost" target="_blank" rel="noopener">View source</a>
+      </div>
     </div>
-  </div>
 
-  <div class="scroll-cue" id="scroll-cue">
-    <span>scroll</span>
-    <div class="scroll-line"></div>
-  </div>
-</section>
+        <div class="chapter">
+      <h2>One file. The music runs through the sound.</h2>
+      <p>A normal video: picture and sound together. The background music is mixed into every second of the audio.</p>
+    </div>
 
-<section class="how" id="how">
-  <div class="section-head">
-    <span class="eyebrow">01 — 02 — 03</span>
-    <h2>How does PureVox remove background music?</h2>
-  </div>
-  <div class="steps">
-    <div class="step">
-      <span class="step-num">01</span>
-      <h3>Drop the file in</h3>
-      <p>Point PureVox at any video — a lecture recap, a gameplay clip, an anime episode with a loud OST underneath the dialogue.</p>
+    <div class="chapter">
+      <h2>Picture and sound split apart.</h2>
+      <p>PureVox pulls the audio out of the video. The video waits in its own lane until the end. The music is still in the audio.</p>
     </div>
-    <div class="step">
-      <span class="step-num">02</span>
-      <h3>AI separates the signal</h3>
-      <p>Demucs splits the audio track into stems locally on your machine — music, effects, and voice — no upload, no server.</p>
+
+    <div class="chapter">
+      <h2>The music is the part removed.</h2>
+      <p>Demucs separates the audio into voice, music and effects. The music layer is the one PureVox removes. Dialogue stays.</p>
     </div>
-    <div class="step">
-      <span class="step-num">03</span>
-      <h3>Get your clean track back</h3>
-      <p>PureVox recombines the video with the isolated voice stem. Background music: gone. Dialogue: untouched.</p>
+
+    <div class="chapter">
+      <h2>Chunks sized to your hardware.</h2>
+      <p>PureVox checks your RAM and GPU memory, then cuts the audio into chunks that fit. 8 GB or more uses htdemucs. Under 8 GB uses hdemucs_mmi. Shown here with a 60-minute file.</p>
     </div>
+
+    <div class="chapter">
+      <h2>Each chunk is cleaned.</h2>
+      <p>Chunks run one at a time and finished ones are saved. If a job is interrupted, it resumes at the first unfinished chunk.</p>
+    </div>
+
+    <div class="chapter">
+      <h2>Gather and rejoin.</h2>
+      <p>The clean chunks join back into one audio track, then combine with the untouched video. You get one connected file.</p>
+    </div>
+
+    <div class="chapter">
+      <h2>Everything runs on your machine.</h2>
+      <p>Nothing is uploaded at any point. No server, no account. Your footage stays on your disk.</p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download free</a>
+        <a href="https://github.com/meko568/purevox" class="btn btn-ghost" target="_blank" rel="noopener">View source</a>
+      </div>
+    </div>
+
+<div class="journey-ruler" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60 min</span></div>
   </div>
 </section>
 
@@ -315,6 +327,9 @@
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/journey.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

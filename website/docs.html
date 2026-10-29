@@ -51,6 +51,27 @@
   <h1>PureVox docs</h1>
   <p class="docs-sub">CLI and desktop app — install, flags, and usage. Everything runs locally, nothing uploads anywhere.</p>
 
+  <h2>How PureVox works</h2>
+  <p>Every job follows the same path, and every step runs on your own machine. Nothing is uploaded at any point.</p>
+
+  <h3>1. One connected file</h3>
+  <p>You give PureVox a normal video. Picture and sound arrive as one file.</p>
+
+  <h3>2. Video and audio split</h3>
+  <p>PureVox pulls the audio track out of the video. The video waits in its own lane until the end.</p>
+
+  <h3>3. Music is the part removed</h3>
+  <p>Demucs separates the audio into voice, music and effects. The music layer is the one PureVox removes. Dialogue stays.</p>
+
+  <h3>4. Chunks sized to your hardware</h3>
+  <p>PureVox checks your RAM and GPU memory, then cuts the audio into chunks that fit. Machines with 8 GB of RAM or more use the <code>htdemucs</code> model. Machines under 8 GB use <code>hdemucs_mmi</code>. To set the chunk length yourself, use <code>-c</code> with minutes.</p>
+
+  <h3>5. Each chunk is cleaned</h3>
+  <p>Chunks are processed one at a time. Finished chunks are saved, so an interrupted job resumes at the first unfinished chunk.</p>
+
+  <h3>6. Gather and rejoin</h3>
+  <p>The clean chunks are joined back into one audio track, then combined with the untouched video. You get one connected file.</p>
+
   <h2>Install the CLI</h2>
   <div class="platform-tabs">
     <button class="tab-btn active" data-tab="cli-linux">Linux</button>
